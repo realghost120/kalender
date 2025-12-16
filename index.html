@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Årsschema 2025–2026</title>
+  <style>
+/* ========================= */
+/* 📱 MOBILANPASSNING */
+/* ========================= */
+
+@media (max-width: 768px) {
+
+  h1 {
+    font-size: 22px;
+  }
+
+  .sub {
+    font-size: 13px;
+  }
+
+  /* Årsvy – 1 månad per rad */
+  .year-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  /* Mini-kalender */
+  .mini-day {
+    height: 36px;
+    font-size: 13px;
+  }
+
+  /* Månadsvy */
+  .mv-grid {
+    gap: 6px;
+  }
+
+  .day-cell {
+    min-height: 90px;
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .day-num {
+    font-size: 14px;
+  }
+
+  .badge {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  /* Topbar */
+  .topbar {
+    flex-wrap: wrap;
+  }
+
+  select, button {
+    font-size: 15px;
+    padding: 12px 14px;
+  }
+
+  /* MODAL → FULLSKÄRM */
+  .modal {
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    padding: 16px;
+  }
+
+  .overlay {
+    padding: 0;
+  }
+
+  .modal h2 {
+    font-size: 20px;
+  }
+
+  input[type="time"],
+  input[type="text"] {
+    font-size: 16px;
+    padding: 14px;
+  }
+
+  .item {
+    padding: 14px;
+  }
+
+  .item-text {
+    font-size: 15px;
+  }
+
+  .footer-actions {
+    position: sticky;
+    bottom: 0;
+    background: #fff;
+    padding: 12px 0 0;
+    margin-top: 16px;       
+    border-top: 1px solid var(--line);
+  }
+}
+    :root{
+      --bg:#f3f5f8; --card:#fff; --text:#0f172a; --muted:#64748b;
+      --line:#e2e8f0; --accent:#2563eb; --shadow: 0 8px 24px rgba(15,23,42,.08);
+      --radius:16px;
+      --cell:46px;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    }
+    body{ margin:0; background:var(--bg); color:var(--text); }
+    .wrap{ max-width:1100px; margin:0 auto; padding:28px 16px 40px; }
+    header{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px;}
+    h1{ font-size:28px; margin:0; letter-spacing:.2px;}
+    .sub{ color:var(--muted); margin-top:4px; font-size:14px;}
+    .topbar{ display:flex; gap:10px; align-items:center; }
+    select, button{
+      border:1px solid var(--line); background:#fff; color:var(--text);
+      padding:10px 12px; border-radius:12px; font-size:14px; cursor:pointer;
+    }
+    button.primary{ background:var(--accent); border-color:var(--accent); color:#fff; }
+    button:disabled{ opacity:.6; cursor:not-allowed; }
+
+    /* Views */
+    .card{
+      background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Year grid */
+    .year-grid{
+      display:grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap:14px;
+    }
+    @media (max-width: 980px){ .year-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px){ .year-grid{ grid-template-columns: 1fr; } }
+
+    .month-card{ padding:14px; }
+    .month-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .month-title{ font-weight:700; }
+    .month-mini{
+      display:grid; grid-template-columns: repeat(7, 1fr); gap:6px;
+      user-select:none;
+    }
+    .dow{ font-size:11px; color:var(--muted); text-align:center; padding:2px 0; }
+    .mini-day{
+      height:32px; border-radius:10px; border:1px solid var(--line);
+      display:flex; align-items:center; justify-content:center;
+      font-size:12px; position:relative; background:#fff;
+    }
+    .mini-day.muted{ opacity:.35; }
+    .dot{
+      width:6px; height:6px; border-radius:999px; background:var(--accent);
+      position:absolute; bottom:4px; left:50%; transform:translateX(-50%);
+    }
+    .month-card:hover{ outline:2px solid rgba(37,99,235,.2); }
+    .month-card{ cursor:pointer; }
+
+    /* Month view */
+    .month-view{ padding:14px; }
+    .mv-head{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      margin-bottom:10px;
+    }
+    .mv-title{ font-size:18px; font-weight:800; }
+    .mv-grid{
+      display:grid; grid-template-columns: repeat(7, 1fr); gap:8px;
+    }
+    .day-cell{
+      min-height:74px; border:1px solid var(--line); border-radius:14px;
+      background:#fff; padding:8px; position:relative;
+      cursor:pointer;
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .day-num{ font-weight:700; font-size:13px; color:var(--text); }
+    .day-num.muted{ color:var(--muted); font-weight:600; }
+    .badge{
+      font-size:11px; color:var(--accent);
+      background:rgba(37,99,235,.08);
+      border:1px solid rgba(37,99,235,.18);
+      padding:2px 8px; border-radius:999px; align-self:flex-start;
+      max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .today{
+      outline:2px solid rgba(37,99,235,.35);
+      box-shadow: 0 0 0 4px rgba(37,99,235,.08);
+    }
+
+    /* Modal */
+    .overlay{
+      position:fixed; inset:0; background:rgba(2,6,23,.45);
+      display:none; align-items:center; justify-content:center; padding:18px;
+    }
+    .overlay.show{ display:flex; }
+    .modal{
+      width:min(560px, 100%); padding:16px; border-radius:18px;
+      background:#fff; border:1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .modal h2{ margin:0 0 6px; font-size:18px; }
+    .modal .meta{ color:var(--muted); font-size:13px; margin-bottom:12px; }
+    .row{ display:flex; gap:10px; flex-wrap:wrap; }
+    input[type="time"], input[type="text"]{
+      border:1px solid var(--line); border-radius:12px; padding:10px 12px;
+      font-size:14px; flex:1; min-width:160px;
+    }
+    .list{ margin-top:12px; border-top:1px solid var(--line); padding-top:10px; }
+    .item{
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:10px 10px; border:1px solid var(--line); border-radius:14px;
+      margin-top:8px;
+    }
+    .item-left{ display:flex; flex-direction:column; gap:2px; min-width:0;}
+    .item-time{ font-weight:800; font-size:12px; color:var(--accent); }
+    .item-text{ font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .danger{ background:#fff; border-color:rgba(239,68,68,.35); color:#ef4444; }
+    .hint{ color:var(--muted); font-size:12px; margin-top:8px; }
+    .footer-actions{ display:flex; gap:10px; justify-content:flex-end; margin-top:12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Årsschema</h1>
+        <div class="sub">2025 & 2026 • klicka på månad → klicka på dag → lägg in tid + text</div>
+      </div>
+      <div class="topbar">
+        <select id="yearSelect" aria-label="Välj år">
+          <option value="2025">2025</option>
+          <option value="2026">2026</option>
+        </select>
+        <button id="backBtn" disabled>Tillbaka</button>
+        <button id="todayBtn">Idag</button>
+      </div>
+    </header>
+
+    <main id="app"></main>
+  </div>
+
+  <!-- Modal -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2 id="modalTitle">Lägg till</h2>
+      <div class="meta" id="modalMeta"></div>
+
+      <div class="row">
+        <input id="timeInput" type="time" value="09:00" />
+        <input id="textInput" type="text" placeholder="Skriv: t.ex. Keratin / Bokning / Jobb..." />
+        <button class="primary" id="addBtn">Lägg till</button>
+      </div>
+
+      <div class="hint">Tips: lägg flera saker samma dag. Du kan också ta bort.</div>
+
+      <div class="list" id="eventList"></div>
+
+      <div class="footer-actions">
+        <button id="closeBtn">Stäng</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // ---- Config / data ----
+  const monthNames = ["Januari","Februari","Mars","April","Maj","Juni","Juli","Augusti","September","Oktober","November","December"];
+  const dow = ["M","T","O","T","F","L","S"]; // Mån..Sön-ish labels (svenskt)
+  const app = document.getElementById("app");
+  const yearSelect = document.getElementById("yearSelect");
+  const backBtn = document.getElementById("backBtn");
+  const todayBtn = document.getElementById("todayBtn");
+
+  const overlay = document.getElementById("overlay");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalMeta = document.getElementById("modalMeta");
+  const timeInput = document.getElementById("timeInput");
+  const textInput = document.getElementById("textInput");
+  const addBtn = document.getElementById("addBtn");
+  const closeBtn = document.getElementById("closeBtn");
+  const eventList = document.getElementById("eventList");
+
+  const STORAGE_KEY = "sv-calendar-events-v1";
+  const state = {
+    view: "year", // "year" | "month"
+    year: 2025,
+    month: 0, // 0-11
+    selectedDateKey: null
+  };
+
+  // ---- Storage helpers ----
+  function loadAll() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch { return {}; }
+  }
+  function saveAll(obj) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+  }
+  function getEvents(dateKey) {
+    const all = loadAll();
+    return Array.isArray(all[dateKey]) ? all[dateKey] : [];
+  }
+  function setEvents(dateKey, events) {
+    const all = loadAll();
+    all[dateKey] = events;
+    saveAll(all);
+  }
+  function dateKeyFromYMD(y, m, d) {
+    // m is 0-based
+    const mm = String(m + 1).padStart(2, "0");
+    const dd = String(d).padStart(2, "0");
+    return `${y}-${mm}-${dd}`;
+  }
+  function hasAnyEvent(dateKey) {
+    return getEvents(dateKey).length > 0;
+  }
+
+  // ---- Date helpers ----
+  function startOfMonthGrid(year, month) {
+    // We want Monday as first column.
+    const first = new Date(year, month, 1);
+    // JS: 0=Sun..6=Sat. Convert to Monday-first index 0..6.
+    const jsDay = first.getDay(); // 0..6
+    const mondayFirst = (jsDay + 6) % 7; // Sun->6, Mon->0, ...
+    const gridStart = new Date(year, month, 1 - mondayFirst);
+    return gridStart;
+  }
+
+  function buildMonthGrid(year, month) {
+    const start = startOfMonthGrid(year, month);
+    const cells = [];
+    for (let i = 0; i < 42; i++) { // 6 weeks
+      const dt = new Date(start);
+      dt.setDate(start.getDate() + i);
+      cells.push(dt);
+    }
+    return cells;
+  }
+
+  function isSameDay(a, b) {
+    return a.getFullYear() === b.getFullYear() &&
+           a.getMonth() === b.getMonth() &&
+           a.getDate() === b.getDate();
+  }
+
+  // ---- Render: Year view ----
+  function renderYearView() {
+    backBtn.disabled = true;
+    app.innerHTML = "";
+
+    const grid = document.createElement("div");
+    grid.className = "year-grid";
+
+    for (let m = 0; m < 12; m++) {
+      const card = document.createElement("div");
+      card.className = "card month-card";
+
+      const head = document.createElement("div");
+      head.className = "month-head";
+      head.innerHTML = `<div class="month-title">${monthNames[m]}</div><div style="color:var(--muted);font-size:12px;">${state.year}</div>`;
+      card.appendChild(head);
+
+      const mini = document.createElement("div");
+      mini.className = "month-mini";
+
+      // DOW row
+      for (const d of dow) {
+        const el = document.createElement("div");
+        el.className = "dow";
+        el.textContent = d;
+        mini.appendChild(el);
+      }
+
+      const cells = buildMonthGrid(state.year, m);
+      for (const dt of cells) {
+        const el = document.createElement("div");
+        el.className = "mini-day";
+        const inMonth = dt.getMonth() === m;
+        if (!inMonth) el.classList.add("muted");
+        el.textContent = dt.getDate();
+
+        const key = dateKeyFromYMD(dt.getFullYear(), dt.getMonth(), dt.getDate());
+        if (hasAnyEvent(key)) {
+          const dot = document.createElement("div");
+          dot.className = "dot";
+          el.appendChild(dot);
+        }
+        mini.appendChild(el);
+      }
+
+      card.appendChild(mini);
+
+      card.addEventListener("click", () => {
+        state.view = "month";
+        state.month = m;
+        render();
+      });
+
+      grid.appendChild(card);
+    }
+
+    app.appendChild(grid);
+  }
+
+  // ---- Render: Month view ----
+  function renderMonthView() {
+    backBtn.disabled = false;
+    app.innerHTML = "";
+
+    const shell = document.createElement("div");
+    shell.className = "card month-view";
+
+    const head = document.createElement("div");
+    head.className = "mv-head";
+
+    const title = document.createElement("div");
+    title.className = "mv-title";
+    title.textContent = `${monthNames[state.month]} ${state.year}`;
+
+    const controls = document.createElement("div");
+    controls.className = "topbar";
+
+    const prev = document.createElement("button");
+    prev.textContent = "◀";
+    prev.addEventListener("click", () => {
+      state.month--;
+      if (state.month < 0) { state.month = 11; state.year--; }
+      yearSelect.value = String(state.year);
+      render();
+    });
+
+    const next = document.createElement("button");
+    next.textContent = "▶";
+    next.addEventListener("click", () => {
+      state.month++;
+      if (state.month > 11) { state.month = 0; state.year++; }
+      yearSelect.value = String(state.year);
+      render();
+    });
+
+    controls.appendChild(prev);
+    controls.appendChild(next);
+
+    head.appendChild(title);
+    head.appendChild(controls);
+
+    const grid = document.createElement("div");
+    grid.className = "mv-grid";
+
+    // DOW row
+    for (const d of dow) {
+      const el = document.createElement("div");
+      el.className = "dow";
+      el.style.textAlign = "left";
+      el.style.paddingLeft = "6px";
+      el.textContent = d;
+      grid.appendChild(el);
+    }
+
+    const cells = buildMonthGrid(state.year, state.month);
+    const today = new Date();
+
+    for (const dt of cells) {
+      const cell = document.createElement("div");
+      cell.className = "day-cell";
+
+      const inMonth = dt.getMonth() === state.month;
+      const num = document.createElement("div");
+      num.className = "day-num";
+      if (!inMonth) num.classList.add("muted");
+      num.textContent = dt.getDate();
+      cell.appendChild(num);
+
+      if (isSameDay(dt, today)) cell.classList.add("today");
+
+      const key = dateKeyFromYMD(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      const events = getEvents(key).slice().sort((a,b)=> (a.time||"").localeCompare(b.time||""));
+
+      // Show up to 2 badges
+      for (const ev of events.slice(0,2)) {
+        const b = document.createElement("div");
+        b.className = "badge";
+        b.textContent = `${ev.time || "—"}  ${ev.text || ""}`.trim();
+        cell.appendChild(b);
+      }
+      if (events.length > 2) {
+        const b = document.createElement("div");
+        b.className = "badge";
+        b.textContent = `+${events.length - 2} till`;
+        cell.appendChild(b);
+      }
+
+      cell.addEventListener("click", () => openDayModal(dt));
+      grid.appendChild(cell);
+    }
+
+    shell.appendChild(head);
+    shell.appendChild(grid);
+    app.appendChild(shell);
+  }
+
+  // ---- Modal: add/remove events ----
+  function openDayModal(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = dateObj.getMonth();
+    const d = dateObj.getDate();
+    const key = dateKeyFromYMD(y, m, d);
+
+    state.selectedDateKey = key;
+    modalTitle.textContent = "Saker att göra";
+    modalMeta.textContent = `${d} ${monthNames[m]} ${y}`;
+    textInput.value = "";
+    timeInput.value = "09:00";
+
+    renderEventList();
+
+    overlay.classList.add("show");
+    textInput.focus();
+  }
+
+  function closeModal() {
+    overlay.classList.remove("show");
+    state.selectedDateKey = null;
+    render(); // update dots/badges
+  }
+
+  function renderEventList() {
+    const key = state.selectedDateKey;
+    const events = getEvents(key).slice().sort((a,b)=> (a.time||"").localeCompare(b.time||""));
+
+    eventList.innerHTML = "";
+    if (!events.length) {
+      const empty = document.createElement("div");
+      empty.className = "hint";
+      empty.textContent = "Inget inlagt än. Lägg till tid + text ovan.";
+      eventList.appendChild(empty);
+      return;
+    }
+
+    for (const ev of events) {
+      const row = document.createElement("div");
+      row.className = "item";
+
+      const left = document.createElement("div");
+      left.className = "item-left";
+
+      const t = document.createElement("div");
+      t.className = "item-time";
+      t.textContent = ev.time || "—";
+
+      const tx = document.createElement("div");
+      tx.className = "item-text";
+      tx.textContent = ev.text || "";
+
+      left.appendChild(t);
+      left.appendChild(tx);
+
+      const del = document.createElement("button");
+      del.className = "danger";
+      del.textContent = "Ta bort";
+      del.addEventListener("click", () => {
+        const next = getEvents(key).filter(x => x.id !== ev.id);
+        setEvents(key, next);
+        renderEventList();
+      });
+
+      row.appendChild(left);
+      row.appendChild(del);
+      eventList.appendChild(row);
+    }
+  }
+
+  function addEvent() {
+    const key = state.selectedDateKey;
+    if (!key) return;
+
+    const time = (timeInput.value || "").trim();
+    const text = (textInput.value || "").trim();
+    if (!text) { textInput.focus(); return; }
+
+    const events = getEvents(key);
+    events.push({
+      id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+      time,
+      text
+    });
+    setEvents(key, events);
+    textInput.value = "";
+    textInput.focus();
+    renderEventList();
+  }
+
+  // ---- Main render ----
+  function render() {
+    if (state.view === "year") renderYearView();
+    else renderMonthView();
+  }
+
+  // ---- Wire up ----
+  yearSelect.addEventListener("change", () => {
+    state.year = Number(yearSelect.value);
+    render();
+  });
+
+  backBtn.addEventListener("click", () => {
+    state.view = "year";
+    render();
+  });
+
+  todayBtn.addEventListener("click", () => {
+    const t = new Date();
+    state.year = t.getFullYear();
+    state.month = t.getMonth();
+    yearSelect.value = String(state.year);
+    state.view = "month";
+    render();
+  });
+
+  addBtn.addEventListener("click", addEvent);
+
+  textInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") addEvent();
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  overlay.addEventListener("click", (e) => {
+    if (e.target === overlay) closeModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && overlay.classList.contains("show")) closeModal();
+  });
+
+  // Init
+  const now = new Date();
+  state.year = 2025; // default (du kan ändra till now.getFullYear() om du vill)
+  yearSelect.value = String(state.year);
+  render();
+})();
+</script>
+</body>
+</html>
